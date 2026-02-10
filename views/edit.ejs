@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Post</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h2>Edit your post</h2>
+    <div>
+        <img src="<%= post.imageurl %>" alt="Post Image" class="image">
+    </div>
+    <p>Post id : <%= post.id%> </p>
+    <p>Post username :  @<%=post.username %> </p>
+    <form method="POST" action="/posts/<%=post.id%>?_method=PATCH">
+        <textarea  rows="10" cols="35" name="caption"> <%=post.caption %></textarea>
+        <button>Submit</button>
+    </form>
+
+    <script>
+        document.getElementById('postForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const imageurl = document.getElementById('imageurl').value;
+            const caption = document.getElementById('caption').value;
+
+            document.getElementById('singlePost').innerHTML = `
+                <div class="post">
+                    <h3>${username}</h3>
+                    <img src="${imageurl}" alt="Post Image">
+                    <p>${caption}</p>
+                </div>
+            `;
+            document.getElementById('singlePost').style.display = 'block';
+                this.reset();
+        });
+    </script>
+    
+</body>
+</html>

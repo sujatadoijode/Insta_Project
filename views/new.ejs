@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Post</title>
+</head>
+<body>
+    <form method="POST" action="/posts">
+        <input placeholder="enter username" name="username"><br><br>
+        <input placeholder="enter image url" name="imageurl"><br><br>
+        <textarea placeholder="write caption" name="caption"></textarea><br><br>
+        <button>Submit Post</button>
+    </form>
+
+    <div id="singlePost" class="post" style="display: none;"></div>
+
+    <script>
+        document.getElementById('postForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const imageurl = document.getElementById('imageurl').value;
+            const caption = document.getElementById('caption').value;
+
+            document.getElementById('singlePost').innerHTML = `
+                <div class="post">
+                    <h3>${username}</h3>
+                    <img src="${imageurl}" alt="Post Image">
+                    <p>${caption}</p>
+                </div>
+            `;
+            document.getElementById('singlePost').style.display = 'block';
+                this.reset();
+        });
+    </script>
+</body>
+</html>

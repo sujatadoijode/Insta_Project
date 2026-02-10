@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Posts</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h1>Instagram</h1>
+    <% for(post of posts) { %>
+        <div class="post">
+            <h3 class="user">@<%= post.username %></h3>
+            <div>
+                <img src="<%= post.imageurl %>" alt="Post Image" class="image"> 
+            </div>
+            <h4 class="caption">#<%= post.caption %></h4>
+            <div id="Seepost">
+                <a href="http://localhost:8080/posts/<%=post.id%>" class="Seepost">See post in detail</a><br>
+            </div>
+            <div id="edit">
+                <a href="http://localhost:8080/posts/<%=post.id%>/edit" class="edit">Edit</a>
+            </div>
+            
+            <form method="post" action="/posts/<%=post.id%>?_method=DELETE">
+                <button class="delete">Delete Post</button>
+            </form>
+        
+        </div>
+    <% } %>
+
+    <script>
+        document.getElementById('postForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const imageurl = document.getElementById('imageurl').value;
+            const caption = document.getElementById('caption').value;
+
+            document.getElementById('singlePost').innerHTML = `
+                <div class="post">
+                    <h3>${username}</h3>
+                    <img src="${imageurl}" alt="Post Image">
+                    <p>${caption}</p>
+                </div>
+            `;
+            document.getElementById('singlePost').style.display = 'block';
+                this.reset();
+        });
+    </script>
+    
+    <br>
+    <br>
+    <button class="create"><a href="http://localhost:8080/posts/new" id="create">Create New post</a></button>
+    
+    
+</body>
+</html>

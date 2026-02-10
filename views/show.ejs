@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Show post in detail</title>
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+    <h2>Here is your post in detail</h2>
+    <p>Post id: <%= post.id %></p>
+    <div class="post">
+        <h3 class="user">@<%=post.username%></h3>
+        <div class="post-content">
+            <img src="<%= post.imageurl %>" alt="Post Image" class="image">
+        </div>
+        <h4> @<%=post.caption%></h4>
+    </div>
+
+    <script>
+        document.getElementById('postForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+
+            const username = document.getElementById('username').value;
+            const imageurl = document.getElementById('imageurl').value;
+            const caption = document.getElementById('caption').value;
+
+            document.getElementById('singlePost').innerHTML = `
+                <div class="post">
+                    <h3>${username}</h3>
+                    <img src="${imageurl}" alt="Post Image">
+                    <p>${caption}</p>
+                </div>
+            `;
+            document.getElementById('singlePost').style.display = 'block';
+                this.reset();
+        });
+    </script>
+</body>
+</html>
